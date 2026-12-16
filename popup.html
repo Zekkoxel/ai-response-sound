@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>AI Response Sound</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="logo">
+        <img src="icons/icon48.png" alt="AI Response Sound">
+        <span class="pulse-dot"></span>
+      </div>
+      <div class="hero-text">
+        <h1>AI Response Sound</h1>
+        <p>Plays a sound when the AI finishes answering</p>
+      </div>
+      <span class="badge">v1.4</span>
+    </div>
+  </header>
+
+  <main class="body">
+    <!-- Enabled / Disabled -->
+    <div class="card toggle-card">
+      <div class="toggle-info">
+        <div class="toggle-title">Extension Status</div>
+        <div class="toggle-sub" id="statusText">Active — listening for response end</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled" checked>
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </div>
+
+    <!-- Custom sound -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-icon">🎵</span>
+        <h2>Custom Sound</h2>
+      </div>
+      <p class="hint">Pick a short audio file (mp3 / wav / ogg — max 2 MB)</p>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+        <span class="dz-icon">📁</span>
+        <span class="dz-text">Click to choose a sound</span>
+        <span class="dz-sub">or drop a file here</span>
+      </label>
+
+      <div id="fileInfo" class="file-info" style="display:none">
+        <span class="file-badge">🎧</span>
+        <span id="fileName" class="file-name"></span>
+        <button id="removeFile" class="icon-btn" title="Remove sound">✕</button>
+      </div>
+      <p id="fileError" class="error" style="display:none"></p>
+      <p class="hint muted">No file selected — the default "ding" chime will play.</p>
+    </section>
+
+    <!-- Volume -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-icon">🔊</span>
+        <h2>Volume</h2>
+        <span class="pill" id="volumeVal">80%</span>
+      </div>
+      <div class="slider-wrap">
+        <span class="slider-emoji">🔈</span>
+        <input type="range" id="volume" min="0" max="100" value="80">
+        <span class="slider-emoji">🔊</span>
+      </div>
+    </section>
+
+    <!-- Detection delay -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-icon">⏱️</span>
+        <h2>End Detection Delay</h2>
+      </div>
+      <p class="hint">How long to wait after the text stops changing before playing the sound.</p>
+      <div class="select-wrap">
+        <select id="debounce">
+          <option value="1000">1 second — fast</option>
+          <option value="2000" selected>2 seconds — recommended</option>
+          <option value="3000">3 seconds</option>
+          <option value="5000">5 seconds — safer</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </section>
+
+    <button id="testBtn" class="btn-primary">
+      <span class="btn-play">▶</span> Test Sound
+    </button>
+
+    <label class="badge-row">
+      <input type="checkbox" id="showBadge" checked>
+      <span>On-page badge (for debugging — bottom right of the page)</span>
+    </label>
+
+    <!-- Supported sites -->
+    <section class="card sites-card">
+      <div class="card-head">
+        <span class="card-icon">✅</span>
+        <h2>Supported Sites</h2>
+      </div>
+      <ul class="chips">
+        <li class="chip star">★ Arena</li>
+        <li class="chip">ChatGPT</li>
+        <li class="chip">Claude</li>
+        <li class="chip">Gemini</li>
+        <li class="chip">Copilot</li>
+        <li class="chip">DeepSeek</li>
+        <li class="chip">Grok</li>
+        <li class="chip">Perplexity</li>
+        <li class="chip">Meta AI</li>
+        <li class="chip">You.com</li>
+        <li class="chip">Qwen</li>
+        <li class="chip">Kimi</li>
+        <li class="chip">Doubao</li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      <span class="dot"></span>
+      Sound plays even when the tab is in the background
+    </p>
+  </main>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

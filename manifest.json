@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "AI Response Sound",
+  "short_name": "AI Sound",
+  "version": "1.5.0",
+  "description": "Plays a sound when the AI (Arena, ChatGPT, Claude, Gemini, ...) finishes answering, so you know without watching.",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://arena.ai/*",
+    "https://www.arena.ai/*",
+    "https://*.arena.ai/*",
+    "https://lmarena.ai/*",
+    "https://www.lmarena.ai/*",
+    "https://*.lmarena.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://www.bing.com/chat*",
+    "https://chat.deepseek.com/*",
+    "https://deepseek.com/*",
+    "https://grok.com/*",
+    "https://x.com/i/grok*",
+    "https://www.perplexity.ai/*",
+    "https://perplexity.ai/*",
+    "https://meta.ai/*",
+    "https://chat.meta.ai/*",
+    "https://www.you.com/*",
+    "https://you.com/*",
+    "https://chat.qwen.ai/*",
+    "https://qwen.ai/*",
+    "https://www.kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://www.doubao.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Response Sound",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arena.ai/*",
+        "https://www.arena.ai/*",
+        "https://*.arena.ai/*",
+        "https://lmarena.ai/*",
+        "https://www.lmarena.ai/*",
+        "https://*.lmarena.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.bing.com/chat*",
+        "https://chat.deepseek.com/*",
+        "https://deepseek.com/*",
+        "https://grok.com/*",
+        "https://x.com/i/grok*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://meta.ai/*",
+        "https://chat.meta.ai/*",
+        "https://www.you.com/*",
+        "https://you.com/*",
+        "https://chat.qwen.ai/*",
+        "https://qwen.ai/*",
+        "https://www.kimi.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.doubao.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
